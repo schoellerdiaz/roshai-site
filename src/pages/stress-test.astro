@@ -1,0 +1,70 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Hud from '../components/Hud.astro';
+import { Content } from '../../content/stress-test.md';
+import { parseLanding, str, u } from '../lib/content';
+import logo from '../assets/roshai-mark-aqua-transparent.png';
+
+const c = parseLanding();
+const proof = c.proof, ct = c.contact.fields, ft = c.footer.fields;
+const stats = proof.items.filter((i) => i.type === 'stat');
+const booking = str(ct.primary_url);
+const email = str(ct.email);
+const title = 'Stress-test the online record · ROSHAI';
+const description = 'A published demonstration case: ROSHAI ran its Defensive Exposure Review on its own founder, including the two errors its automated layer made and the human gates that stopped them.';
+---
+<Base title={title} description={description} path="/stress-test">
+  <main id="main">
+    <section class="hero case-hero">
+      <Hud />
+      <div class="wrap">
+        <div class="meta" aria-hidden="true"><span>ROSHAI</span><span class="ruler"></span><span>DEFENSIVE EXPOSURE REVIEW</span></div>
+        <a class="logo" href={u('/')} aria-label="ROSHAI home"><Image src={logo} alt="ROSHAI" width={128} height={128} densities={[1, 2]} loading="eager" /></a>
+        <p class="eyebrow accent">A DEMONSTRATION CASE · PUBLISHED DECEMBER 2026</p>
+        <h1>Stress-test the online record <span class="hl">before a hostile investigator does.</span></h1>
+        <div class="actions">
+          <a class="btn" href={u('/case/roshai-stress-test-report.pdf')}>Download the report (PDF, 10 pages)</a>
+          <a class="link" href={u('/case/roshai-stress-test-carousel.pdf')}>Download the carousel (PDF, 9 slides)</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="proof case-stats">
+      <div class="wrap">
+        <div class="proof-stats">
+          {stats.map((s) => (
+            <div class="pstat">
+              <p class={str(s.fields.kind) === 'human' ? 'figure human' : 'figure'}>{str(s.fields.figure)}</p>
+              <p>{str(s.fields.text)}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="case-body">
+      <div class="wrap prose"><Content /></div>
+    </section>
+
+    <section class="contact">
+      <div class="wrap">
+        <p class="eyebrow">{str(ct.eyebrow)}</p>
+        <h2>{str(ct.heading)}</h2>
+        <p>{str(ct.body)}</p>
+        <div class="actions">
+          <a class="btn" href={booking} target="_blank" rel="noopener noreferrer">{str(ct.primary_button)}</a>
+          <a class="link mono" href={`mailto:${email}`}>{email}</a>
+          <a class="link" href={u('/')}>Back to ROSHAI</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap">
+      <p>{str(ft.line_1)}</p>
+      <p>{str(ft.line_2)}</p>
+      <p><a href={u(str(ft.llm_link_url))}>{str(ft.llm_link_text)}</a></p>
+    </div>
+  </footer>
+</Base>

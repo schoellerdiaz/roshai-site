@@ -72,3 +72,11 @@ export function loadPublications(): Publication[] {
 export function llmInfoRaw(): string {
   return fs.readFileSync(path.join(process.cwd(), 'content', 'llm-info.md'), 'utf8');
 }
+
+/** Base-aware internal URL. Leaves external URLs untouched. */
+export function u(href: string): string {
+  if (!href.startsWith('/')) return href;
+  const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+  return base + href;
+}
+
