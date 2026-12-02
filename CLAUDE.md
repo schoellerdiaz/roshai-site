@@ -2,31 +2,30 @@
 
 This repository builds roshai.co, the public site of ROSHAI (Responsible Open-Source Human-Augmented Intelligence), an independent intelligence practice in the San Francisco Bay Area founded by David Schoeller-Diaz. Read this file in full before writing code.
 
-## Scope for this build
+## Scope for this build (v2, December 2026)
 
-One landing page plus one utility page. Nothing else.
-
-- `/` : the landing page, eight sections in a single scroll.
+- `/` : the landing page in a single scroll: hero, problem (sourced figures), paths (three buyers), proof (the published founder case), method, limits, principal, contact, footer.
+- `/stress-test` : the published demonstration case, with the report and carousel PDFs in `public/case/`.
 - `/llm-info` : plain facts page for AI assistants, Paper theme.
 - `/llms.txt` : plain-text mirror of `/llm-info`.
 - `/404` : minimal, on-brand.
 
-Do not add pages, a blog, a newsletter signup, a contact form, testimonials, client logos, counters or an "Ask AI" button row. These were considered and deliberately deferred. The URL structure must leave room for a later `/writing/<slug>` route without changing any existing URL.
+Do not add a blog, a newsletter signup, a contact form, testimonials, client logos, counters or an "Ask AI" button row. The URL structure must leave room for a later `/writing/<slug>` route without changing any existing URL.
 
 ## Stack
 
 - Astro, static output, no client-side framework. Ship zero JavaScript unless a feature below requires it (none currently does).
 - Plain CSS with custom properties. No Tailwind, no CSS-in-JS.
 - Fonts self-hosted from npm (`@fontsource/ibm-plex-sans`, `@fontsource/ibm-plex-mono`, `@fontsource/saira`). Never load Google Fonts or any other font CDN at runtime.
-- Hosting: Cloudflare Pages, build command `npm run build`, output directory `dist`.
+- Hosting: GitHub Pages via `.github/workflows/deploy.yml`, build `npm run build`, output `dist`. The domain roshai.co is registered at Squarespace and points to GitHub Pages by DNS.
 - Node LTS. Keep dependencies to Astro, the three font packages and `@astrojs/sitemap`.
 
 ## Hard constraints
 
-1. **No third-party requests at page load.** No analytics beacons, embeds, iframes, remote fonts, remote images or CDN scripts. The built HTML may contain outbound links (`<a href>`) to the booking page and LinkedIn only.
+1. **No third-party requests at page load.** No analytics beacons, embeds, iframes, remote fonts, remote images or CDN scripts. The built HTML may contain outbound links (`<a href>`) only to the booking page, LinkedIn, `mailto:contact@roshai.co`, and the cited sources of the problem figures.
 2. **No cookies, no localStorage.** The footer states this; keep it true.
 3. **Booking is a plain link**, opening in a new tab with `rel="noopener noreferrer"`. Do not use Google's scheduling button script or iframe.
-4. **Copy comes only from `content/landing.md` and `content/llm-info.md`.** Do not write, rephrase or add marketing copy. If a section needs words that are not in the content files, leave a visible `[COPY NEEDED]` marker and report it.
+4. **Copy comes only from `content/landing.md`, `content/stress-test.md` and `content/llm-info.md`.** Do not write, rephrase or add marketing copy. If a section needs words that are not in the content files, leave a visible `[COPY NEEDED]` marker and report it.
 5. **Accessibility:** WCAG 2.2 AA. Text contrast at least 4.5:1 (3:1 at 24 px and above). Visible focus ring in `--focus`. Respect `prefers-reduced-motion`. One `h1` per page. Every image has meaningful alt text.
 6. **Layout works from 360 px wide** with a 16 px side gutter and no horizontal scroll.
 
@@ -34,7 +33,7 @@ Do not add pages, a blog, a newsletter signup, a contact form, testimonials, cli
 
 `content/landing.md` and `content/llm-info.md` are final. Parse `landing.md` into typed data at build time (a small helper in `src/lib/content.ts`) and render from that data; do not paste copy into components.
 
-Format of `landing.md`: each `## name` is one section, in page order: `hero`, `gap`, `offerings`, `method`, `principal`, `contact`, `footer`. `key: value` lines are single-line fields. A key with nothing after the colon (`body:`) owns the paragraphs that follow it. `### name` opens a repeated item (`offering`, `flywheel_step`, `commitment`). The `method` section carries `anchor: method`, so give that section `id="method"`; the hero's secondary link points to it. Flywheel steps carry `kind: machine` or `kind: human`, which sets the node color.
+Format of `landing.md`: each `## name` is one section, in page order: `hero`, `problem`, `paths`, `proof`, `method`, `limits`, `principal`, `contact`, `footer`. Internal URLs in the content start with `/` and are made base-aware with `u()` from `src/lib/content.ts`. `key: value` lines are single-line fields. A key with nothing after the colon (`body:`) owns the paragraphs that follow it. `### name` opens a repeated item (`stat`, `path`, `error`, `step`, `commitment`, `item`). Method steps carry `kind: machine` or `kind: human`, which sets the tile color.
 
 There is no Publications section at launch. Do not build one; the layout must simply make room for adding it between `method` and `principal` later (render it only if `content/publications.json` exists and is non-empty).
 
@@ -100,10 +99,11 @@ The landing page is Violet theme only. Do not add a light-mode switch for it.
 ### Color rules
 
 - Aqua is for display headings, the wordmark and key figures on dark grounds. Never on white or paper.
-- **Tangerine means a human.** Use it only for the human step in the flywheel diagram. Never decorative, never a button color.
+- **Tangerine means a human.** Use it only for human steps, human gates and the human figure in the proof. Never decorative, never a button color.
 - Periwinkle is never body text on violet. Use `--periwinkle-light` for lines on violet.
 - `deep-violet` panels on the violet ground need a `--line` outline, because the two violets are close in value.
-- No gradients, glows, glass effects or shadows.
+- Design reference: the v5 Stress-Test report and carousel. Dark violet ground with a diagonal gradient (#12063a to #3a13b4) and a faint 48 px grid, white display headings with the key phrase in aqua, translucent deep-violet panels with a periwinkle-light outline, an aqua outline on the one highlighted panel, mono labels, and quiet HUD details (corner ticks, a dashed ring, a tick ruler) in the hero only.
+- No glows, glass blur or drop shadows.
 
 ## Typography
 
@@ -127,19 +127,7 @@ The landing page is Violet theme only. Do not add a light-mode switch for it.
 
 ## Section specs
 
-**Hero.** Logo (`roshai-mark-aqua-transparent.png`) top-left at 64 px width, 48 px minimum, with clear space equal to the R's height. Eyebrow, `h1` headline in `--heading`, positioning line in `--text`, primary button (aqua fill, ink text, `--radius-sm`), secondary text link.
-
-**Offerings.** Three cards stacked on mobile, three across from 960 px. Card: `--surface-raised`, `--line` outline, audience label in mono above the card title. No icons.
-
-**Method.** Inline SVG of the Cognitive Elevation Flywheel: four nodes on a ring, ring and arrows in `--line` at `--stroke-connector`, machine nodes outlined and labelled in `--machine`, the human node ("Elevate judgment") filled `--human` with `--on-human` text. Labels are real `<text>` in Plex Sans, at least 14 px. Give the SVG `role="img"` and an `aria-label` that names the four steps in order. No animation. Three commitment blocks beside the diagram from 960 px, below it on mobile.
-
-**Publications.** Hidden unless `content/publications.json` lists at least one item `{ title, summary, pdf, date }`. PDFs live in `public/publications/`.
-
-**Principal.** Headshot from `public/images/principal.jpg` (already cropped to 800 px square and compressed to about 63 KB; display at up to 400 px and let Astro's image pipeline emit AVIF and WebP; keep the JPEG as fallback). Name as heading, title in mono, bio paragraphs.
-
-**Contact.** Heading, one paragraph, primary booking button, LinkedIn text link.
-
-**Footer.** Two lines from the content file, link to `/llm-info`. Small type, `--text-muted`.
+Section structure and copy live in `content/landing.md`; `src/pages/index.astro` renders them. Human steps, human gates and the human figure use tangerine; machine steps use a periwinkle-light outline. The principal headshot keeps Astro's image pipeline (AVIF, WebP, JPEG fallback).
 
 ## Metadata
 
@@ -168,7 +156,7 @@ These cover alt text, aria labels, the 404 page and code comments that render.
 ## Acceptance checks (run before reporting done)
 
 1. `npm run build` succeeds with no warnings.
-2. `grep -rEo 'https?://[^"'"'"' )]+' dist | sort -u` lists only roshai.co, calendar.app.google, linkedin.com and schema.org.
+2. Outbound domains in `dist` are limited to roshai.co, calendar.google.com, linkedin.com, schema.org, sitemap namespaces and the cited source domains.
 3. `grep -rn '—' content dist` returns nothing.
 4. Lighthouse on `/` (mobile): Performance, Accessibility, Best Practices and SEO all at 95 or above.
 5. Page weight for `/` under 500 KB including fonts and the headshot.
@@ -179,11 +167,11 @@ Report results as a short list. Flag any `[COPY NEEDED]` markers left in the bui
 
 ## Deployment (David runs these; do not attempt without being asked)
 
-1. Push to a private GitHub repo.
-2. Cloudflare Pages: connect the repo, build `npm run build`, output `dist`.
-3. Custom domain: roshai.co (apex) and www.roshai.co, www redirecting to apex.
-4. roshai.net: add to Cloudflare, then a Redirect Rule sending every path to `https://roshai.co` with a 301, preserving the path.
-5. Traffic: use Cloudflare's server-side zone analytics. Do not enable the Web Analytics JavaScript beacon, which would break constraint 1.
+1. Merge to `main`; the workflow builds and deploys to GitHub Pages.
+2. Custom domain: in the repo's Pages settings set roshai.co, then at Squarespace add the GitHub Pages apex A records and a `www` CNAME to `schoellerdiaz.github.io`. Enforce HTTPS once the certificate issues.
+3. When the domain is live, remove `base: '/roshai-site'` from `astro.config.mjs` and add `public/CNAME` containing `roshai.co`.
+4. roshai.net: forward to `https://roshai.co` with a 301 from Squarespace domain settings.
+5. No analytics script. Rely on GitHub's traffic view or server-side figures only.
 
 ## Assets (all supplied, in `public/`)
 
