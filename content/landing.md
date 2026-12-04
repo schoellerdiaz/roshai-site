@@ -6,8 +6,8 @@ Format: each `## name` is one page section, in page order. Inside a section, `ke
 meta_left: ROSHAI
 meta_right: HUMAN-AUGMENTED INTELLIGENCE
 eyebrow: OPEN-SOURCE RISK REVIEWS FOR IMPACT WORK
-headline_a: Your online record is being read.
-headline_b: Read it first.
+headline_a: AI is changing how decisions get made and how risk spreads.
+headline_b: ROSHAI makes sure humans can still verify those decisions and stay in control.
 positioning: Open data is abundant, and AI now assembles it in minutes, for anyone, with any intent. ROSHAI reviews the online record of organizations and leaders doing impact work the way a funder, a journalist or an adversary would. Machines carry the volume. A named analyst verifies every finding.
 primary_button: Book a 30-minute call
 secondary_link: Read the published case
