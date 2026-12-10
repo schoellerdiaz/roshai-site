@@ -186,3 +186,10 @@ Report results as a short list. Flag any `[COPY NEEDED]` markers left in the bui
 The logos are 1600 x 1600 PNGs, not SVGs. Use them as supplied: scale them down with CSS or the image pipeline, never redraw, trace, recolor or approximate them. Always set explicit `width` and `height`.
 
 `public/fonts/SportyPro-Black.woff2` is not supplied yet. Build with Saira 800 for display type.
+
+## Brand photos (December 2026)
+
+- Source: Google Drive, ROSHAI > ROSHAI Visual Resources > 04 Express edits, only. Never use 03 Branded images where a 04 version exists, never hotlink Drive, never generate or pull stock images.
+- Crops live in `src/assets/photos/`, made by `scripts/crop-photos.mjs` (crop and resize only, no tint or filter). Alt text and slot mapping are in `src/lib/photos.ts`; images render through `src/components/Photo.astro` (AVIF, WebP, JPEG).
+- Not for publication: children-class-in-damaged-building and ruined-tower-with-antennas (_hold), peer-support-group (_restricted), and the 1080x1080 test variants.
+- No gradients, glows, shadows, overlays or CSS filters on images. Section grounds are flat violet and deep violet.
