@@ -10,8 +10,8 @@ export interface Section { name: string; fields: Fields; items: Item[] }
  * single-line field, `key:` with no value owns the paragraphs that follow it,
  * `### name` opens a repeated item whose fields follow.
  */
-export function parseLanding(): Record<string, Section> {
-  const raw = fs.readFileSync(path.join(process.cwd(), 'content', 'landing.md'), 'utf8');
+export function parseLanding(file = 'landing.md'): Record<string, Section> {
+  const raw = fs.readFileSync(path.join(process.cwd(), 'content', file), 'utf8');
   const sections: Record<string, Section> = {};
   let section: Section | null = null;
   let target: Fields | null = null;

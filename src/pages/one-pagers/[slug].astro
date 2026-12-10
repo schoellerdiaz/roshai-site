@@ -1,0 +1,100 @@
+---
+// Print-ready one-pagers. Copy: content/one-pagers.md (sheets) and content/landing.md
+// (founder bio, proof figures, method steps and errors). Fits one A4 or US Letter page.
+import Base from '../../layouts/Base.astro';
+import { Image } from 'astro:assets';
+import { parseLanding, str, list, u } from '../../lib/content';
+import mark from '../../assets/roshai-mark-aqua-transparent.png';
+import volunteers from '../../assets/photos/op-volunteers_1600x560.jpg';
+import door from '../../assets/photos/op-door_1200x900.jpg';
+import cables from '../../assets/photos/op-cables_1200x900.jpg';
+import topo from '../../assets/photos/op-topo_1600x1200.jpg';
+import '../../styles/one-pager.css';
+
+export function getStaticPaths() {
+  const sheets = parseLanding('one-pagers.md');
+  return Object.values(sheets).map((s) => ({ params: { slug: str(s.fields.slug) }, props: { name: s.name } }));
+}
+const { name } = Astro.props;
+const sheet = parseLanding('one-pagers.md')[name];
+const f = sheet.fields;
+const land = parseLanding();
+const bio = list(land.principal.fields.bio);
+const bioLine = `${str(land.principal.fields.name)}, Founder and Principal Analyst. ${bio[0].replace(/^David Schoeller-Diaz brings/, 'He brings')} ${bio[1].split('. ')[0]}.`;
+const stats = land.proof.items.filter((i) => i.type === 'stat');
+const errors = land.proof.items.filter((i) => i.type === 'error');
+const steps = land.method.items.filter((i) => i.type === 'step');
+const contact = land.contact.fields;
+const photos: Record<string, { src: ImageMetadata; alt: string }> = {
+  volunteers: { src: volunteers, alt: 'Volunteers in reflective vests hand out water and blankets to people resting on cots in a shelter room.' },
+  door: { src: door, alt: 'An open door at the top of a short flight of steps, with bright light beyond it.' },
+  cables: { src: cables, alt: 'A tangle of cables on a utility pole beneath a fluorescent light.' },
+};
+const ph = photos[str(f.photo)];
+const band = str(f.photo) === 'volunteers';
+const blocks = sheet.items;
+const half = Number(str(f.split)) || Math.ceil(blocks.length / 2);
+const link = (t: string) => t.split(/(roshai\.co\/stress-test)/).map((p) => p === 'roshai.co/stress-test' ? { a: p } : { t: p });
+const title = `${str(f.service).charAt(0)}${str(f.service).slice(1).toLowerCase()} · ROSHAI one-pager`;
+---
+<Base title={title} description={str(f.heading)} path={`/one-pagers/${str(f.slug)}/`}>
+  <main id="main" class="op-screen">
+    <p class="op-tools"><a href={u('/one-pagers/')}>All one-pagers</a> · <a href={u(`/one-pagers/pdf/roshai-one-pager-${str(f.slug)}-a4.pdf`)}>PDF, A4</a> · <a href={u(`/one-pagers/pdf/roshai-one-pager-${str(f.slug)}-letter.pdf`)}>PDF, US Letter</a></p>
+    <article class={`sheet sheet-${str(f.slug)}`}>
+      <Image class="topo" src={topo} alt="" width={1600} height={1200} loading="lazy" />
+      <header class="op-top">
+        <a href={u('/')} class="op-mark"><Image src={mark} alt="ROSHAI" width={44} height={44} densities={[1, 2]} /></a>
+        <p class="op-offer">{str(f.offer)}</p>
+      </header>
+      {band && <Image class="op-band" src={ph.src} alt={ph.alt} width={1600} height={560} widths={[800, 1600]} sizes="210mm" />}
+      <div class={band ? 'op-head' : 'op-head op-head-framed'}>
+        <div>
+          <p class="op-service">{str(f.service)}</p>
+          <h1>{str(f.heading)}</h1>
+          <p class="op-intro">{str(f.intro)}</p>
+        </div>
+        {!band && <Image class="op-frame" src={ph.src} alt={ph.alt} width={1200} height={900} widths={[600, 1200]} sizes="70mm" />}
+      </div>
+      {f.stats && (
+        <ul class="op-stats" aria-label="The founder case in figures">
+          {stats.map((s) => <li class={str(s.fields.kind) === 'human' ? 'human' : ''}><strong>{str(s.fields.figure)}</strong><span>{str(s.fields.text)}</span></li>)}
+        </ul>
+      )}
+      {f.method && (
+        <div class="op-method">
+          <p class="op-label">{str(land.method.fields.steps_caption)}</p>
+          <ol class="op-steps">
+            {steps.map((s) => <li class={str(s.fields.kind)}>{str(s.fields.label)}</li>)}
+          </ol>
+          <div class="op-errors">
+            {errors.map((e) => (
+              <div class="op-error">
+                <p class="op-label">{str(e.fields.label)}</p>
+                <p class="m">{str(e.fields.machine)}</p>
+                <p class="g">{str(e.fields.gate)}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+      <div class="op-cols">
+        {[blocks.slice(0, half), blocks.slice(half)].map((col) => (
+          <div class="op-col">
+            {col.map((b) => (
+              <div class="op-block">
+                <h2>{str(b.fields.title)}</h2>
+                {b.type === 'list' && <ul>{list(b.fields.items).map((i) => <li>{i}</li>)}</ul>}
+                {b.type === 'text' && list(b.fields.body).map((p) => <p>{link(p).map((x) => x.a ? <a href={u('/stress-test')}>{x.a}</a> : x.t)}</p>)}
+                {b.type === 'bio' && <p>{bioLine}</p>}
+              </div>
+            ))}
+          </div>
+        ))}
+      </div>
+      <footer class="op-foot">
+        <p class="op-next">{str(f.next)}</p>
+        <p class="op-contact"><a href={u('/')}>roshai.co</a> · <a href={`mailto:${str(contact.email)}`}>{str(contact.email)}</a> · <a href={str(contact.secondary_url)}>linkedin.com/company/roshai-consulting</a> · <a href={str(contact.primary_url)} target="_blank" rel="noopener noreferrer">{str(contact.primary_button)}</a></p>
+      </footer>
+    </article>
+  </main>
+</Base>

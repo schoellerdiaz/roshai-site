@@ -1,0 +1,22 @@
+---
+import Base from '../../layouts/Base.astro';
+import { parseLanding, str, u } from '../../lib/content';
+import '../../styles/one-pager.css';
+const sheets = Object.values(parseLanding('one-pagers.md'));
+---
+<Base title="One-pagers · ROSHAI" description="Print-ready one-page summaries of ROSHAI's three services." path="/one-pagers/">
+  <main id="main" class="op-index">
+    <div class="wrap">
+      <h1>One-pagers</h1>
+      <ul class="op-list">
+        {sheets.map((s) => (
+          <li class="panel">
+            <p class="eyebrow">{str(s.fields.offer)}</p>
+            <h2><a class="link" href={u(`/one-pagers/${str(s.fields.slug)}/`)}>{str(s.fields.heading)}</a></h2>
+            <p class="small"><a href={u(`/one-pagers/pdf/roshai-one-pager-${str(s.fields.slug)}-a4.pdf`)}>PDF, A4</a> · <a href={u(`/one-pagers/pdf/roshai-one-pager-${str(s.fields.slug)}-letter.pdf`)}>PDF, US Letter</a></p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </main>
+</Base>

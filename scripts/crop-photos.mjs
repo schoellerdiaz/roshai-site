@@ -28,6 +28,11 @@ const F = {
 
 // [output name, source key, extract region in source pixels, output width, output height]
 const jobs = [
+  // One-pagers (print): header band, framed photos and the topographic wash.
+  ['op-volunteers_1600x560.jpg','volunteers',{left:0,top:120,width:2400,height:840},1600,560],
+  ['op-door_1200x900.jpg','door',{left:0,top:100,width:1600,height:1200},1200,900],
+  ['op-cables_1200x900.jpg','cables',{left:133,top:0,width:2133,height:1600},1200,900],
+  ['op-topo_1600x1200.jpg','topo',{left:0,top:600,width:2400,height:1800},1600,1200],
   ['hero-desktop_1600x900.jpg', 'tower', { left: 0, top: 126, width: 2400, height: 1350 }, 1600, 900],
   ['hero-mobile_800x1000.jpg', 'tower', { left: 559, top: 0, width: 1282, height: 1602 }, 800, 1000],
   ['band-offerings_1600x400.jpg', 'typing', { left: 0, top: 700, width: 2400, height: 600 }, 1600, 400],
