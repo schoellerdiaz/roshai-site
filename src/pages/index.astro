@@ -1,23 +1,24 @@
 ---
 import { Picture, Image } from 'astro:assets';
+import { getImage } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Photo from '../components/Photo.astro';
 import { photos } from '../lib/photos';
 import { parseLanding, str, list, loadPublications, u } from '../lib/content';
-import logo from '../assets/roshai-mark-aqua-transparent.png';
 import photo from '../assets/principal.jpg';
 
 const c = parseLanding();
-const hero = c.hero.fields, pb = c.problem, vision = c.vision, paths = c.paths, proof = c.proof, method = c.method, lim = c.limits, cos = c.costanoa;
+const hero = c.hero.fields, paths = c.paths, proof = c.proof, method = c.method, cos = c.costanoa;
 const pr = c.principal.fields, ct = c.contact.fields;
-const stats = pb.items.filter((i) => i.type === 'stat');
 const routes = paths.items.filter((i) => i.type === 'path');
-const proofStats = proof.items.filter((i) => i.type === 'stat');
-const errors = proof.items.filter((i) => i.type === 'error');
-const steps = method.items.filter((i) => i.type === 'step');
+const steps = method.items.filter((i) => i.type === 'step').map((s, i) => ({ n: i + 1, kind: str(s.fields.kind), label: str(s.fields.label) }));
+const lanes = [
+  { kind: 'machine', name: 'Machine', steps: steps.filter((s) => s.kind === 'machine') },
+  { kind: 'human', name: 'Human', steps: steps.filter((s) => s.kind === 'human') },
+];
+// Topographic wash for the firms route: background only, 10% opacity, never framed.
+const topoBg = await getImage({ src: photos.topo.src, width: 1600, format: 'webp', quality: 60 });
 const commitments = method.items.filter((i) => i.type === 'commitment');
-const limits = lim.items.filter((i) => i.type === 'item');
-const values = vision ? vision.items.filter((i) => i.type === 'value') : [];
 const pubs = loadPublications();
 const booking = str(ct.primary_url);
 const email = str(ct.email);
@@ -65,121 +66,62 @@ const jsonld = [
       <Photo class="hero-photo" src={photos.hero.src} mobile={photos.hero.mobile} alt={photos.hero.alt} widths={[960, 1280, 1600, 2400]} mobileWidths={[400, 600, 800]} sizes="100vw" eager />
       <div class="wrap">
         <div class="hero-panel">
-        <div class="meta" aria-hidden="true"><span>{str(hero.meta_left)}</span><span class="ruler"></span><span>{str(hero.meta_right)}</span></div>
-        <div class="logo"><Image src={logo} alt="ROSHAI" width={128} height={128} densities={[1, 2]} loading="eager" /></div>
-        <p class="eyebrow accent">{str(hero.eyebrow)}</p>
-        <h1>{str(hero.headline_a)} <span class="hl">{str(hero.headline_b)}</span></h1>
-        <p class="positioning">{description}</p>
-        <div class="actions">
-          <a class="btn" href={booking} target="_blank" rel="noopener noreferrer">{str(hero.primary_button)}</a>
-          <a class="link" href={u(str(hero.secondary_url))}>{str(hero.secondary_link)}</a>
-          <a class="link mono" href={`mailto:${email}`}>{email}</a>
-        </div>
-        <nav class="jump" aria-label="Who ROSHAI serves">
-          {routes.map((r) => <a href={`#${str(r.fields.anchor)}`}>{str(r.fields.label)}</a>)}
-        </nav>
-        </div>
-      </div>
-    </section>
-
-    <section class="problem">
-      <Photo class="band" src={photos.gap.src} alt={photos.gap.alt} widths={[800, 1200, 1600, 2400]} sizes="100vw" />
-      <div class="wrap">
-        <p class="eyebrow">{str(pb.fields.eyebrow)}</p>
-        <h2>{str(pb.fields.heading)}</h2>
-        <div class="stats">
-          {stats.map((s) => (
-            <figure class="panel stat">
-              <p class="figure">{str(s.fields.figure)}</p>
-              <p class="stat-text">{str(s.fields.text)}</p>
-              <figcaption><a href={str(s.fields.url)} target="_blank" rel="noopener noreferrer">{str(s.fields.source)}</a></figcaption>
-            </figure>
-          ))}
-        </div>
-      </div>
-    </section>
-
-    {vision && (
-      <section class="vision" id={str(vision.fields.anchor)}>
-        <div class="wrap">
-          <p class="eyebrow">{str(vision.fields.eyebrow)}</p>
-          <h2>{str(vision.fields.heading)}</h2>
-          <p class="lede">{str(vision.fields.body)}</p>
-          <div class="commitments">
-            {values.map((v) => (
-              <div class="commitment">
-                <h3>{str(v.fields.title)}</h3>
-                <p>{str(v.fields.body)}</p>
-              </div>
-            ))}
+          <p class="eyebrow accent">{str(hero.eyebrow)}</p>
+          <h1>{str(hero.headline_a)} <span class="hl">{str(hero.headline_b)}</span></h1>
+          <p class="positioning">{description}</p>
+          <div class="actions">
+            <a class="btn" href={booking} target="_blank" rel="noopener noreferrer">{str(hero.primary_button)}</a>
+            <a class="link" href={u(str(hero.secondary_url))}>{str(hero.secondary_link)}</a>
+            <a class="link mono" href={`mailto:${email}`}>{email}</a>
           </div>
         </div>
-      </section>
-    )}
+      </div>
+    </section>
 
-    <section class="paths">
-      <Photo class="band" src={photos.offerings.src} alt={photos.offerings.alt} widths={[800, 1200, 1600, 2400]} sizes="100vw" />
+    <section class="paths" id={str(paths.fields.anchor)}>
       <div class="wrap">
         <p class="eyebrow">{str(paths.fields.eyebrow)}</p>
         <h2>{str(paths.fields.heading)}</h2>
+        <nav class="jump" aria-label={str(paths.fields.eyebrow)}>
+          {routes.map((r) => <a href={`#${str(r.fields.anchor)}`}>{str(r.fields.label)}</a>)}
+        </nav>
         {routes.map((r) => {
           const f = r.fields;
+          const a = str(f.anchor);
+          const isFirms = a === 'firms';
+          const offer = (k: 'a' | 'b', lead: boolean) => {
+            const img = photos.offers[`${a}-${k}`];
+            const op = k === 'b' || !f.b_title;
+            return (
+              <div class={`panel offer${lead ? ' lead' : ''}${img ? ' has-img' : ''}${img && !f.b_title ? ' side' : ''}`}>
+                {img && <Photo class="offer-img" src={img.src} alt={img.alt} widths={[480, 800, 1200]} sizes="(min-width: 900px) 520px, 100vw" />}
+                <div class="offer-body">
+                  <p class="tag">{str(f[`${k}_label`])}</p>
+                  <h4>{str(f[`${k}_title`])}</h4>
+                  <p>{str(f[`${k}_body`])}</p>
+                  {op && f.onepager_url && a === 'organizations' && <p class="offer-link"><a class="link" href={u(str(f.onepager_url))}>{str(f.onepager_link)}</a></p>}
+                </div>
+              </div>
+            );
+          };
           return (
-            <article class="route" id={str(f.anchor)}>
-              <div class="route-top">
+            <article class={`route route-${a}`} id={a} style={isFirms ? `--topo: url(${topoBg.src})` : undefined}>
+              <div class="route-main">
                 <div class="route-head">
                   <p class="eyebrow accent">{str(f.label)}</p>
                   <h3>{str(f.title)}</h3>
                   <p class="when">{str(f.when)}</p>
                 </div>
-                {photos.paths[str(f.anchor)] && (
-                  <Photo class="route-photo" src={photos.paths[str(f.anchor)].src} alt={photos.paths[str(f.anchor)].alt} widths={[480, 800, 1200]} sizes="(min-width: 900px) 420px, 100vw" />
-                )}
-              </div>
-              <div class={f.b_title ? 'offers two' : 'offers'}>
-                <div class="panel offer lead">
-                  <p class="tag">{str(f.a_label)}</p>
-                  <h4>{str(f.a_title)}</h4>
-                  <p>{str(f.a_body)}</p>
+                <div class={f.b_title ? 'offers two' : 'offers'}>
+                  {offer('a', true)}
+                  {f.b_title && offer('b', false)}
                 </div>
-                {f.b_title && (
-                  <div class="panel offer">
-                    <p class="tag">{str(f.b_label)}</p>
-                    <h4>{str(f.b_title)}</h4>
-                    <p>{str(f.b_body)}</p>
-                  </div>
-                )}
+                <p class="limits-line">{str(f.limits)}</p>
+                {f.onepager_url && a !== 'organizations' && <p class="route-link"><a class="link" href={u(str(f.onepager_url))}>{str(f.onepager_link)}</a></p>}
               </div>
-              <p class="limits-line">{str(f.limits)}</p>
             </article>
           );
         })}
-      </div>
-    </section>
-
-    <section class="proof" id={str(proof.fields.anchor)}>
-      <div class="wrap">
-        <p class="eyebrow">{str(proof.fields.eyebrow)}</p>
-        <h2>{str(proof.fields.heading)}</h2>
-        <p class="lede">{str(proof.fields.body)}</p>
-        <div class="proof-stats">
-          {proofStats.map((s) => (
-            <div class="pstat">
-              <p class={str(s.fields.kind) === 'human' ? 'figure human' : 'figure'}>{str(s.fields.figure)}</p>
-              <p>{str(s.fields.text)}</p>
-            </div>
-          ))}
-        </div>
-        <div class="errors">
-          {errors.map((e) => (
-            <div class="panel error">
-              <p class="tag">{str(e.fields.label)}</p>
-              <p class="err-machine"><span class="pill machine">Machine</span>{str(e.fields.machine)}</p>
-              <p class="err-gate"><span class="pill human">Human gate</span>{str(e.fields.gate)}</p>
-            </div>
-          ))}
-        </div>
-        <div class="actions"><a class="btn ghost" href={u(str(proof.fields.cta_url))}>{str(proof.fields.cta_link)}</a></div>
       </div>
     </section>
 
@@ -188,20 +130,22 @@ const jsonld = [
         <p class="eyebrow">{str(method.fields.eyebrow)}</p>
         <h2>{str(method.fields.heading)}</h2>
         <p class="lede">{str(method.fields.body)}</p>
-        <div class="method-photos">
-          {photos.method.map((m) => (
-            <Photo class="method-photo" src={m.src} alt={m.alt} widths={[400, 800]} sizes="(min-width: 760px) 340px, 33vw" />
-          ))}
-        </div>
-        <figure class="steps-fig">
-          <ol class="steps">
-            {steps.map((s, i) => (
-              <li class={`step ${str(s.fields.kind)}`}>
-                <span class="step-kind">{str(s.fields.kind)} · {i + 1}</span>
-                <span class="step-label">{str(s.fields.label)}</span>
-              </li>
+        <figure class="lanes-fig">
+          <div class="lanes">
+            {lanes.map((l) => (
+              <div class={`lane lane-${l.kind}`}>
+                <p class="lane-name">{l.name}</p>
+                <ol class="lane-steps">
+                  {l.steps.map((s) => (
+                    <li class={`step ${s.kind}`} style={`--n: ${s.n}`}>
+                      <span class="step-kind">{String(s.n).padStart(2, '0')}</span>
+                      <span class="step-label">{s.label}</span>
+                    </li>
+                  ))}
+                </ol>
+              </div>
             ))}
-          </ol>
+          </div>
           <figcaption>{str(method.fields.steps_caption)}</figcaption>
         </figure>
         <div class="commitments">
@@ -215,30 +159,13 @@ const jsonld = [
       </div>
     </section>
 
-    {cos && (
-      <section class="costanoa" id={str(cos.fields.anchor)}>
-        <div class="wrap">
-          <div class="panel costanoa-panel">
-            <p class="eyebrow">{str(cos.fields.eyebrow)}</p>
-            <h2>{str(cos.fields.heading)}</h2>
-            {list(cos.fields.body).map((p) => <p>{p}</p>)}
-            <div class="actions">
-              <a class="btn" href={u(str(cos.fields.primary_url))}>{str(cos.fields.primary_link)}</a>
-              <a class="btn ghost" href={u(str(cos.fields.secondary_url))}>{str(cos.fields.secondary_link)}</a>
-            </div>
-            <p class="small"><a class="link" href={str(cos.fields.voyage_url)} target="_blank" rel="noopener noreferrer">{str(cos.fields.voyage_link)}</a> {str(cos.fields.voyage_note)}</p>
-          </div>
-        </div>
-      </section>
-    )}
-
-    <section class="limits">
+    <section class="proof-pointer" id={str(proof.fields.anchor)}>
       <div class="wrap">
-        <p class="eyebrow">{str(lim.fields.eyebrow)}</p>
-        <h2>{str(lim.fields.heading)}</h2>
-        <ul class="not-list">
-          {limits.map((l) => <li>{str(l.fields.text)}</li>)}
-        </ul>
+        <div class="panel pointer">
+          <p class="eyebrow">{str(proof.fields.eyebrow)}</p>
+          <p>{str(proof.fields.body)}</p>
+          <p><a class="link" href={u(str(proof.fields.cta_url))}>{str(proof.fields.cta_link)}</a></p>
+        </div>
       </div>
     </section>
 
@@ -271,8 +198,7 @@ const jsonld = [
       </div>
     </section>
 
-    <section class="contact">
-      <Photo class="band" src={photos.field.src} alt={photos.field.alt} widths={[800, 1200, 1600, 2400]} sizes="100vw" />
+    <section class="contact" id="contact">
       <div class="wrap">
         <p class="eyebrow">{str(ct.eyebrow)}</p>
         <h2>{str(ct.heading)}</h2>
@@ -285,5 +211,4 @@ const jsonld = [
       </div>
     </section>
   </main>
-
 </Base>

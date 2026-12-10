@@ -4,7 +4,10 @@ This repository builds roshai.co, the public site of ROSHAI (Responsible Open-So
 
 ## Scope for this build (v2, December 2026)
 
-- `/` : the landing page in a single scroll: hero, problem (sourced figures), paths (three buyers), proof (the published founder case), method, limits, principal, contact, footer.
+- `/` : the landing page, read in one pass: hero, paths (three buyers, each with its offers and one-page summary link), method (machine and human lanes), a short pointer to the published case, principal, contact, footer.
+- `/about/` : the depth one click away: vision and values, problem (sourced figures), limits, and the Costanoa panel.
+- A site header on every Violet page: the mark, links to Who ROSHAI serves, Published case, About and Costanoa (labels in `## nav` of `landing.md`), and a Book a call link. No "Method" link.
+- `/one-pagers/` and `/costanoa/` : see their sections below.
 - `/stress-test` : the published demonstration case, with the report and carousel PDFs in `public/case/`.
 - `/llm-info` : plain facts page for AI assistants, Paper theme.
 - `/llms.txt` : plain-text mirror of `/llm-info`.
@@ -25,8 +28,8 @@ Do not add a blog, a newsletter signup, a contact form, testimonials, client log
 
 1. **No third-party requests at page load.** No analytics beacons, embeds, iframes, remote fonts, remote images or CDN scripts. The built HTML may contain outbound links (`<a href>`) only to the booking page, LinkedIn, `mailto:contact@roshai.co`, and the cited sources of the problem figures.
 2. **No cookies, no localStorage.** The footer states this; keep it true.
-3. **Booking is a plain link**, opening in a new tab with `rel="noopener noreferrer"`. Do not use Google's scheduling button script or iframe.
-4. **Copy comes only from `content/landing.md`, `content/stress-test.md` and `content/llm-info.md`.** Do not write, rephrase or add marketing copy. If a section needs words that are not in the content files, leave a visible `[COPY NEEDED]` marker and report it.
+3. **Booking is a plain link**, opening in a new tab with `rel="noopener noreferrer"`. Do not use Google's scheduling button script or iframe. There is one booking URL, the scoping page in `contact.primary_url` of `landing.md`; every page, one-pager, Costanoa page and `llm-info.md` uses that same URL. Do not add short links or other calendars.
+4. **Copy comes only from `content/landing.md`, `content/stress-test.md`, `content/llm-info.md` and `content/one-pagers.md`, plus the Costanoa static pages in `public/costanoa/`.** Do not write, rephrase or add marketing copy. If a section needs words that are not in the content files, leave a visible `[COPY NEEDED]` marker and report it.
 5. **Accessibility:** WCAG 2.2 AA. Text contrast at least 4.5:1 (3:1 at 24 px and above). Visible focus ring in `--focus`. Respect `prefers-reduced-motion`. One `h1` per page. Every image has meaningful alt text.
 6. **Layout works from 360 px wide** with a 16 px side gutter and no horizontal scroll.
 
@@ -116,7 +119,7 @@ The landing page is Violet theme only. Do not add a light-mode switch for it.
 
 - Sporty Pro is licensed and not yet in the repo. Build with Saira 800 as the display face. When `public/fonts/SportyPro-Black.woff2` appears, add the `@font-face` and nothing else changes.
 - Eyebrows: uppercase Plex Mono, 14 px, letter-spacing 0.16em, `--text-muted`.
-- Web scale: hero headline `clamp(40px, 7vw, 72px)`; section headings `clamp(28px, 4.5vw, 44px)`; body 16 px / 26 px; small 13 px / 20 px. Display text never below 20 px.
+- Web scale: hero headline `clamp(36px, 5vw, 60px)` with a 24ch measure, so the hero stays a landscape band over its photo; section headings `clamp(28px, 4.5vw, 44px)`; body 16 px / 26 px; small 13 px / 20 px. Display text never below 20 px.
 - Measure for body text: 60 to 72 characters.
 
 ## Shape language
@@ -157,7 +160,7 @@ These cover alt text, aria labels, the 404 page and code comments that render.
 ## Acceptance checks (run before reporting done)
 
 1. `npm run build` succeeds with no warnings.
-2. Outbound domains in `dist` are limited to roshai.co, calendar.google.com, linkedin.com, schema.org, sitemap namespaces and the cited source domains.
+2. Outbound domains in `dist` are limited to roshai.co, calendar.google.com, linkedin.com, beta.voyage.io (Costanoa), schema.org, sitemap namespaces and the cited source domains.
 3. `grep -rn '—' content dist` returns nothing.
 4. Lighthouse on `/` (mobile): Performance, Accessibility, Best Practices and SEO all at 95 or above.
 5. Page weight for `/` under 500 KB including fonts and the headshot.
@@ -194,7 +197,8 @@ The logos are 1600 x 1600 PNGs, not SVGs. Use them as supplied: scale them down 
 - Crops live in `src/assets/photos/`, made by `scripts/crop-photos.mjs` (crop and resize only, no tint or filter). Alt text and slot mapping are in `src/lib/photos.ts`; images render through `src/components/Photo.astro` (AVIF, WebP, JPEG).
 - Not for publication: children-class-in-damaged-building and ruined-tower-with-antennas (_hold), peer-support-group (_restricted), and the 1080x1080 test variants.
 - No gradients, glows, shadows, overlays or CSS filters on images. Section grounds are flat violet and deep violet.
-- Image roles: photos with a subject (door, volunteers, cables, tower and similar) are framed or used as bands. `topographic-contours` has no subject and is used only as a low-opacity background wash on the one-pagers, never framed. This wash is the one opacity exception.
+- Governing rule: landing-page photos enhance the content they sit with; no standalone framed photo unless the image is central to the message; documentary field photos belong on deep-dive pages. On the landing page a photo sits inside the box whose content it illustrates (the volunteers and vidigal photos in the two nonprofit offers, the records photo in the leaders offer). Where text sits over an image, the text sits in a solid box.
+- `topographic-contours` has no subject and is used only as a background wash, never framed: full-bleed at 10% opacity across every one-pager sheet, and behind the firms route on the landing page. This wash is the one opacity exception.
 - Retina: the hero (2400 x 1350) and the three bands (2400 x 600) keep 2400 in their `widths`. `/` must stay under 500 KB at 1x and at 2x.
 
 ## Vision section

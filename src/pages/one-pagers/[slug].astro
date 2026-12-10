@@ -6,9 +6,8 @@ import { Image } from 'astro:assets';
 import { parseLanding, str, list, u } from '../../lib/content';
 import mark from '../../assets/roshai-mark-aqua-transparent.png';
 import volunteers from '../../assets/photos/op-volunteers_1600x560.jpg';
-import door from '../../assets/photos/op-door_1200x900.jpg';
-import cables from '../../assets/photos/op-cables_1200x900.jpg';
-import topo from '../../assets/photos/op-topo_1600x1200.jpg';
+import folders from '../../assets/photos/op-folders_1600x560.jpg';
+import topo from '../../assets/photos/topo_1600x1600.jpg';
 import '../../styles/one-pager.css';
 
 export function getStaticPaths() {
@@ -22,17 +21,18 @@ const land = parseLanding();
 const bio = list(land.principal.fields.bio);
 const bioLine = `${str(land.principal.fields.name)}, Founder and Principal Analyst. ${bio[0].replace(/^David Schoeller-Diaz brings/, 'He brings')} ${bio[1].split('. ')[0]}.`;
 const stats = land.proof.items.filter((i) => i.type === 'stat');
-const errors = land.proof.items.filter((i) => i.type === 'error');
-const steps = land.method.items.filter((i) => i.type === 'step');
+const failures = sheet.items.filter((i) => i.type === 'failure');
+const errors = failures.length ? failures : land.proof.items.filter((i) => i.type === 'error');
+const steps = land.method.items.filter((i) => i.type === 'step').map((x, i) => ({ n: i + 1, kind: str(x.fields.kind), label: str(x.fields.label) }));
+const lanes = [['machine', 'Machine'], ['human', 'Human']].map(([k, name]) => ({ k, name, steps: steps.filter((x) => x.kind === k) }));
 const contact = land.contact.fields;
 const photos: Record<string, { src: ImageMetadata; alt: string }> = {
   volunteers: { src: volunteers, alt: 'Volunteers in reflective vests hand out water and blankets to people resting on cots in a shelter room.' },
-  door: { src: door, alt: 'An open door at the top of a short flight of steps, with bright light beyond it.' },
-  cables: { src: cables, alt: 'A tangle of cables on a utility pole beneath a fluorescent light.' },
+  folders: { src: folders, alt: 'Rows of archive folders with handwritten tabs, seen close up.' },
 };
 const ph = photos[str(f.photo)];
-const band = str(f.photo) === 'volunteers';
-const blocks = sheet.items;
+const band = !!ph;
+const blocks = sheet.items.filter((i) => i.type !== 'failure');
 const half = Number(str(f.split)) || Math.ceil(blocks.length / 2);
 const link = (t: string) => t.split(/(roshai\.co\/stress-test)/).map((p) => p === 'roshai.co/stress-test' ? { a: p } : { t: p });
 const title = `${str(f.service).charAt(0)}${str(f.service).slice(1).toLowerCase()} · ROSHAI one-pager`;
@@ -41,19 +41,18 @@ const title = `${str(f.service).charAt(0)}${str(f.service).slice(1).toLowerCase(
   <main id="main" class="op-screen">
     <p class="op-tools"><a href={u('/one-pagers/')}>All one-pagers</a> · <a href={u(`/one-pagers/pdf/roshai-one-pager-${str(f.slug)}-a4.pdf`)}>PDF, A4</a> · <a href={u(`/one-pagers/pdf/roshai-one-pager-${str(f.slug)}-letter.pdf`)}>PDF, US Letter</a></p>
     <article class={`sheet sheet-${str(f.slug)}`}>
-      <Image class="topo" src={topo} alt="" width={1600} height={1200} loading="lazy" />
+      <Image class="topo" src={topo} alt="" width={1600} height={1600} />
       <header class="op-top">
         <a href={u('/')} class="op-mark"><Image src={mark} alt="ROSHAI" width={44} height={44} densities={[1, 2]} /></a>
         <p class="op-offer">{str(f.offer)}</p>
       </header>
       {band && <Image class="op-band" src={ph.src} alt={ph.alt} width={1600} height={560} widths={[800, 1600]} sizes="210mm" />}
-      <div class={band ? 'op-head' : 'op-head op-head-framed'}>
+      <div class="op-head">
         <div>
           <p class="op-service">{str(f.service)}</p>
           <h1>{str(f.heading)}</h1>
           <p class="op-intro">{str(f.intro)}</p>
         </div>
-        {!band && <Image class="op-frame" src={ph.src} alt={ph.alt} width={1200} height={900} widths={[600, 1200]} sizes="70mm" />}
       </div>
       {f.stats && (
         <ul class="op-stats" aria-label="The founder case in figures">
@@ -63,9 +62,17 @@ const title = `${str(f.service).charAt(0)}${str(f.service).slice(1).toLowerCase(
       {f.method && (
         <div class="op-method">
           <p class="op-label">{str(land.method.fields.steps_caption)}</p>
-          <ol class="op-steps">
-            {steps.map((s) => <li class={str(s.fields.kind)}>{str(s.fields.label)}</li>)}
-          </ol>
+          <div class="op-lanes">
+            {lanes.map((l) => (
+              <div class={`op-lane op-lane-${l.k}`}>
+                <p class="op-lane-name">{l.name}</p>
+                <ol class="op-steps">
+                  {l.steps.map((x) => <li class={x.kind} style={`--n: ${x.n}`}><span class="n">{String(x.n).padStart(2, '0')}</span>{x.label}</li>)}
+                </ol>
+              </div>
+            ))}
+          </div>
+          {f.failures_label && <p class="op-label op-fail-label">{str(f.failures_label)}</p>}
           <div class="op-errors">
             {errors.map((e) => (
               <div class="op-error">
