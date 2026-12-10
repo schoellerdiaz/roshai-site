@@ -14,7 +14,8 @@ Do not add a blog, a newsletter signup, a contact form, testimonials, client log
 
 ## Stack
 
-- Astro, static output, no client-side framework. Ship zero JavaScript unless a feature below requires it (none currently does).
+- Astro, static output, no client-side framework. Ship zero JavaScript unless a feature below requires it. One scoped exception: `public/costanoa/assets/cold-audit.js`, loaded only by `/costanoa/cold-audit.html` (the interactive Cold Audit: three decisions, four endings, live ledger board). It uses no storage, no cookies and no network requests. No other page may load JavaScript.
+- Costanoa lives as static HTML under `public/costanoa/`, copied verbatim to `/costanoa/` at build. Its images are self-hosted in `public/costanoa/assets/img/` (WebP, resized only). Costanoa text says "scenario exercise", never "simulation"; the board is a discussion device, not a model; no results claims until the exercise has been run.
 - Plain CSS with custom properties. No Tailwind, no CSS-in-JS.
 - Fonts self-hosted from npm (`@fontsource/ibm-plex-sans`, `@fontsource/ibm-plex-mono`, `@fontsource/saira`). Never load Google Fonts or any other font CDN at runtime.
 - Hosting: GitHub Pages via `.github/workflows/deploy.yml`, build `npm run build`, output `dist`. The domain roshai.co is registered at Squarespace and points to GitHub Pages by DNS.

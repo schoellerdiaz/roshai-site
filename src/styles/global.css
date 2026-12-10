@@ -239,3 +239,9 @@ footer a:hover { color: #ffffff; }
 /* 404 */
 .notfound { min-height: 70vh; display: flex; align-items: center; }
 .notfound h1 { margin-bottom: var(--space-6); }
+
+/* Costanoa entry on the landing page */
+.costanoa-panel { padding: var(--space-8); max-width: 52rem; }
+.costanoa-panel h2 { margin-top: 0; }
+.costanoa-panel p { max-width: 68ch; }
+.costanoa-panel .small { margin: var(--space-6) 0 0; }
