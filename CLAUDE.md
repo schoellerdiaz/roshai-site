@@ -194,3 +194,13 @@ The logos are 1600 x 1600 PNGs, not SVGs. Use them as supplied: scale them down 
 - Crops live in `src/assets/photos/`, made by `scripts/crop-photos.mjs` (crop and resize only, no tint or filter). Alt text and slot mapping are in `src/lib/photos.ts`; images render through `src/components/Photo.astro` (AVIF, WebP, JPEG).
 - Not for publication: children-class-in-damaged-building and ruined-tower-with-antennas (_hold), peer-support-group (_restricted), and the 1080x1080 test variants.
 - No gradients, glows, shadows, overlays or CSS filters on images. Section grounds are flat violet and deep violet.
+- Image roles: photos with a subject (door, volunteers, cables, tower and similar) are framed or used as bands. `topographic-contours` has no subject and is used only as a low-opacity background wash on the one-pagers, never framed. This wash is the one opacity exception.
+- Retina: the hero (2400 x 1350) and the three bands (2400 x 600) keep 2400 in their `widths`. `/` must stay under 500 KB at 1x and at 2x.
+
+## Vision section
+
+`## vision` in `landing.md` is one paragraph plus three to five `### value` items. It may carry one line that frames accountability work as a horizon the method serves, never as current work. It names no programs, sprints, funders, employers or partner institutions, and makes no results claims.
+
+## One-pagers
+
+`/one-pagers/` and `/one-pagers/<slug>/` render `content/one-pagers.md`, pulling the founder bio, proof figures, method steps and errors from `landing.md`. Each sheet is 210 x 279 mm so one layout prints on A4 and US Letter. After changing a sheet, rebuild, start `astro preview --port 4403`, run `node scripts/make-onepager-pdfs.mjs`, and rebuild so the PDFs in `public/one-pagers/pdf/` ship. Bio rule for collateral: no named employers, and no stated language capability.

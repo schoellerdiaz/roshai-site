@@ -37,7 +37,7 @@ const half = Number(str(f.split)) || Math.ceil(blocks.length / 2);
 const link = (t: string) => t.split(/(roshai\.co\/stress-test)/).map((p) => p === 'roshai.co/stress-test' ? { a: p } : { t: p });
 const title = `${str(f.service).charAt(0)}${str(f.service).slice(1).toLowerCase()} · ROSHAI one-pager`;
 ---
-<Base title={title} description={str(f.heading)} path={`/one-pagers/${str(f.slug)}/`}>
+<Base title={title} description={str(f.heading)} path={`/one-pagers/${str(f.slug)}/`} ogImage="/og-one-pagers.png">
   <main id="main" class="op-screen">
     <p class="op-tools"><a href={u('/one-pagers/')}>All one-pagers</a> · <a href={u(`/one-pagers/pdf/roshai-one-pager-${str(f.slug)}-a4.pdf`)}>PDF, A4</a> · <a href={u(`/one-pagers/pdf/roshai-one-pager-${str(f.slug)}-letter.pdf`)}>PDF, US Letter</a></p>
     <article class={`sheet sheet-${str(f.slug)}`}>

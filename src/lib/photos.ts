@@ -2,11 +2,11 @@
 // 04 Express edits. Crops are produced by scripts/crop-photos.mjs. Alt text describes
 // only what each image shows.
 import type { ImageMetadata } from 'astro';
-import heroDesktop from '../assets/photos/hero-desktop_1600x900.jpg';
+import heroDesktop from '../assets/photos/hero-desktop_2400x1350.jpg';
 import heroMobile from '../assets/photos/hero-mobile_800x1000.jpg';
-import bandOfferings from '../assets/photos/band-offerings_1600x400.jpg';
-import bandGap from '../assets/photos/band-gap_1600x400.jpg';
-import bandField from '../assets/photos/band-field_1600x400.jpg';
+import bandOfferings from '../assets/photos/band-offerings_2400x600.jpg';
+import bandGap from '../assets/photos/band-gap_2400x600.jpg';
+import bandField from '../assets/photos/band-field_2400x600.jpg';
 import cardLeaders from '../assets/photos/card-leaders_1200x900.jpg';
 import cardOrganizations from '../assets/photos/card-organizations_1200x900.jpg';
 import cardFirms from '../assets/photos/card-firms_1200x900.jpg';

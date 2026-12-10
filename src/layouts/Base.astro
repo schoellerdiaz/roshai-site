@@ -1,10 +1,10 @@
 ---
 import '../styles/global.css';
 import { parseLanding, str, u } from '../lib/content';
-interface Props { title: string; description: string; theme?: 'violet' | 'paper'; path?: string; jsonld?: object[]; noindex?: boolean }
-const { title, description, theme = 'violet', path = '/', jsonld = [], noindex = false } = Astro.props;
+interface Props { title: string; description: string; theme?: 'violet' | 'paper'; path?: string; jsonld?: object[]; noindex?: boolean; ogImage?: string }
+const { title, description, theme = 'violet', path = '/', jsonld = [], noindex = false, ogImage: ogPath = '/og.png' } = Astro.props;
 const canonical = new URL(path, 'https://roshai.co').href;
-const ogImage = 'https://roshai.co/og.png';
+const ogImage = new URL(ogPath, 'https://roshai.co').href;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const ft = parseLanding().footer.fields;
 ---
