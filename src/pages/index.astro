@@ -8,7 +8,7 @@ import logo from '../assets/roshai-mark-aqua-transparent.png';
 import photo from '../assets/principal.jpg';
 
 const c = parseLanding();
-const hero = c.hero.fields, pb = c.problem, paths = c.paths, proof = c.proof, method = c.method, lim = c.limits;
+const hero = c.hero.fields, pb = c.problem, vision = c.vision, paths = c.paths, proof = c.proof, method = c.method, lim = c.limits;
 const pr = c.principal.fields, ct = c.contact.fields;
 const stats = pb.items.filter((i) => i.type === 'stat');
 const routes = paths.items.filter((i) => i.type === 'path');
@@ -17,6 +17,7 @@ const errors = proof.items.filter((i) => i.type === 'error');
 const steps = method.items.filter((i) => i.type === 'step');
 const commitments = method.items.filter((i) => i.type === 'commitment');
 const limits = lim.items.filter((i) => i.type === 'item');
+const values = vision ? vision.items.filter((i) => i.type === 'value') : [];
 const pubs = loadPublications();
 const booking = str(ct.primary_url);
 const email = str(ct.email);
@@ -86,6 +87,24 @@ const jsonld = [
         </div>
       </div>
     </section>
+
+    {vision && (
+      <section class="vision" id={str(vision.fields.anchor)}>
+        <div class="wrap">
+          <p class="eyebrow">{str(vision.fields.eyebrow)}</p>
+          <h2>{str(vision.fields.heading)}</h2>
+          <p class="lede">{str(vision.fields.body)}</p>
+          <div class="commitments">
+            {values.map((v) => (
+              <div class="commitment">
+                <h3>{str(v.fields.title)}</h3>
+                <p>{str(v.fields.body)}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+    )}
 
     <section class="paths">
       <Photo class="band" src={photos.offerings.src} alt={photos.offerings.alt} widths={[800, 1200, 1600]} sizes="100vw" />
