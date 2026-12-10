@@ -7,7 +7,7 @@ import { parseLanding, str, u } from '../lib/content';
 import logo from '../assets/roshai-mark-aqua-transparent.png';
 
 const c = parseLanding();
-const proof = c.proof, ct = c.contact.fields, ft = c.footer.fields;
+const proof = c.proof, ct = c.contact.fields;
 const stats = proof.items.filter((i) => i.type === 'stat');
 const booking = str(ct.primary_url);
 const email = str(ct.email);
@@ -60,11 +60,4 @@ const description = 'A published demonstration case: ROSHAI ran its Defensive Ex
       </div>
     </section>
   </main>
-  <footer>
-    <div class="wrap">
-      <p>{str(ft.line_1)}</p>
-      <p>{str(ft.line_2)}</p>
-      <p><a href={u(str(ft.llm_link_url))}>{str(ft.llm_link_text)}</a></p>
-    </div>
-  </footer>
 </Base>

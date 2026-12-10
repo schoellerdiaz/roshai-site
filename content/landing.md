@@ -198,7 +198,7 @@ photo_alt: David Schoeller-Diaz, founder of ROSHAI.
 bio:
 David Schoeller-Diaz brings twenty years of program and analytic work with Colombian government agencies, the multilateral system, international NGOs and U.S. military intelligence, including cyber resilience for international NGOs. He signs every ROSHAI finding.
 
-He lectures at the University of San Francisco on responsible AI deployment, the AI-cyber nexus and AI-enabled open-source intelligence. He holds an MA in Law and Diplomacy from The Fletcher School at Tufts and an Executive Master in International Business from ESCP Business School, and is based in Oakland.
+He lectures at the University of San Francisco on responsible AI deployment, the AI-cyber nexus and AI-enabled open-source intelligence. He holds two master's degrees, one in international affairs at the Fletcher School at Tufts and the other in international business at ESCP Business School.
 
 ## contact
 eyebrow: CONTACT
