@@ -1,10 +1,12 @@
 ---
 import '../styles/global.css';
+import { parseLanding, str, u } from '../lib/content';
 interface Props { title: string; description: string; theme?: 'violet' | 'paper'; path?: string; jsonld?: object[]; noindex?: boolean }
 const { title, description, theme = 'violet', path = '/', jsonld = [], noindex = false } = Astro.props;
 const canonical = new URL(path, 'https://roshai.co').href;
 const ogImage = 'https://roshai.co/og.png';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const ft = parseLanding().footer.fields;
 ---
 <!doctype html>
 <html lang="en" data-theme={theme === 'paper' ? 'paper' : undefined}>
@@ -35,5 +37,12 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   <body>
     <a class="skip" href="#main">Skip to content</a>
     <slot />
+    <footer>
+      <div class="wrap">
+        <p>{str(ft.line_1)}</p>
+        <p>{str(ft.line_2)}</p>
+        <p><a href={u(str(ft.llm_link_url))}>{str(ft.llm_link_text)}</a></p>
+      </div>
+    </footer>
   </body>
 </html>

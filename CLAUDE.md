@@ -169,19 +169,19 @@ Report results as a short list. Flag any `[COPY NEEDED]` markers left in the bui
 
 1. Merge to `main`; the workflow builds and deploys to GitHub Pages.
 2. Custom domain: in the repo's Pages settings set roshai.co, then at Squarespace add the GitHub Pages apex A records and a `www` CNAME to `schoellerdiaz.github.io`. Enforce HTTPS once the certificate issues.
-3. When the domain is live, remove `base: '/roshai-site'` from `astro.config.mjs` and add `public/CNAME` containing `roshai.co`.
+3. Done December 2026: `base` removed, site served from the roshai.co root. The custom domain is bound in the repo's Pages settings. `public/CNAME` (roshai.co) is kept as a record of intent; this repo deploys through a GitHub Actions workflow, and GitHub ignores the file in that mode, so the Pages setting is what binds the domain.
 4. roshai.net: forward to `https://roshai.co` with a 301 from Squarespace domain settings.
 5. No analytics script. Rely on GitHub's traffic view or server-side figures only.
 
-## Assets (all supplied, in `public/`)
+## Assets (supplied)
 
 | File | Use |
 | --- | --- |
-| `images/principal.jpg` | Principal headshot, 800 x 800, about 63 KB. Do not re-crop. |
+| `src/assets/principal.jpg` | Principal headshot, 800 x 800, about 63 KB, served through Astro's image pipeline. Do not re-crop. |
 | `brand/roshai-mark-aqua-transparent.png` | Header and hero mark on the violet ground. |
 | `brand/roshai-mark-solid-on-violet.png` | Favicon, apple-touch-icon and the Open Graph image. |
 | `brand/roshai-mark-violet-transparent.png` | `/llm-info` (Paper theme) header. |
-| `brand/roshai-mark-inline-on-violet.png` | Optional hero moment at 200 px or wider only; the inline detail clogs when small. Not required. |
+| `brand-source/roshai-mark-inline-on-violet.png` | Kept outside `public/` so it does not ship. Optional hero moment at 200 px or wider only; move it back into `public/brand/` if used. |
 
 The logos are 1600 x 1600 PNGs, not SVGs. Use them as supplied: scale them down with CSS or the image pipeline, never redraw, trace, recolor or approximate them. Always set explicit `width` and `height`.
 

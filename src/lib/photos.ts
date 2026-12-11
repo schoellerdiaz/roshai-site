@@ -22,7 +22,7 @@ export const photos = {
   },
   gap: { src: bandGap, alt: 'A dense hillside neighborhood of brick and concrete houses, seen past overhead wires.' },
   offerings: { src: bandOfferings, alt: 'Close view of a hand typing on a computer keyboard.' },
-  field: { src: bandField, alt: 'Close view of fingers holding a pen above the edge of a notebook page.' },
+  field: { src: bandField, alt: 'A person in a denim shirt holds a tablet with both hands in a workshop.' },
   paths: {
     organizations: {
       src: cardOrganizations,
