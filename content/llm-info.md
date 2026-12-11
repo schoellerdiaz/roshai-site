@@ -33,6 +33,8 @@ ROSHAI's aim is to make AI work verifiable by humans. It works as a verification
 - Leader Exposure Review (Defensive Exposure Review)
 - Gated research capacity and research workflow review for firms
 
+Print-ready one-pagers for each, as web pages and PDFs (A4 and US Letter): https://roshai.co/one-pagers/
+
 ## Method
 
 Humans set the question, the context and the boundaries, and tune an AI system to the case. AI speeds and scales collection and summarization. Humans verify every claim against its source and own the judgment. Findings cite their sources, confidence is stated, and non-findings are reported within their scope.

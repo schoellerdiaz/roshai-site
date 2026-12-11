@@ -46,12 +46,23 @@ const jsonld = [
     jobTitle: 'Founder and Principal Analyst',
     worksFor: { '@id': 'https://roshai.co/#org' },
   },
+  ...(cos ? [{
+    '@context': 'https://schema.org',
+    '@type': 'CreativeWork',
+    '@id': 'https://roshai.co/costanoa/#work',
+    name: str(cos.fields.heading),
+    url: 'https://roshai.co/costanoa/',
+    genre: 'Scenario exercise',
+    about: 'AI incident response',
+    creator: { '@id': 'https://roshai.co/#founder' },
+    publisher: { '@id': 'https://roshai.co/#org' },
+  }] : []),
 ];
 ---
 <Base title="ROSHAI · Human-Augmented Intelligence" description={description} path="/" jsonld={jsonld}>
   <main id="main">
     <section class="hero has-photo">
-      <Photo class="hero-photo" src={photos.hero.src} mobile={photos.hero.mobile} alt={photos.hero.alt} widths={[960, 1280, 1600]} mobileWidths={[400, 600, 800]} sizes="100vw" eager />
+      <Photo class="hero-photo" src={photos.hero.src} mobile={photos.hero.mobile} alt={photos.hero.alt} widths={[960, 1280, 1600, 2400]} mobileWidths={[400, 600, 800]} sizes="100vw" eager />
       <div class="wrap">
         <div class="hero-panel">
         <div class="meta" aria-hidden="true"><span>{str(hero.meta_left)}</span><span class="ruler"></span><span>{str(hero.meta_right)}</span></div>
@@ -72,7 +83,7 @@ const jsonld = [
     </section>
 
     <section class="problem">
-      <Photo class="band" src={photos.gap.src} alt={photos.gap.alt} widths={[800, 1200, 1600]} sizes="100vw" />
+      <Photo class="band" src={photos.gap.src} alt={photos.gap.alt} widths={[800, 1200, 1600, 2400]} sizes="100vw" />
       <div class="wrap">
         <p class="eyebrow">{str(pb.fields.eyebrow)}</p>
         <h2>{str(pb.fields.heading)}</h2>
@@ -107,7 +118,7 @@ const jsonld = [
     )}
 
     <section class="paths">
-      <Photo class="band" src={photos.offerings.src} alt={photos.offerings.alt} widths={[800, 1200, 1600]} sizes="100vw" />
+      <Photo class="band" src={photos.offerings.src} alt={photos.offerings.alt} widths={[800, 1200, 1600, 2400]} sizes="100vw" />
       <div class="wrap">
         <p class="eyebrow">{str(paths.fields.eyebrow)}</p>
         <h2>{str(paths.fields.heading)}</h2>
@@ -261,7 +272,7 @@ const jsonld = [
     </section>
 
     <section class="contact">
-      <Photo class="band" src={photos.field.src} alt={photos.field.alt} widths={[800, 1200, 1600]} sizes="100vw" />
+      <Photo class="band" src={photos.field.src} alt={photos.field.alt} widths={[800, 1200, 1600, 2400]} sizes="100vw" />
       <div class="wrap">
         <p class="eyebrow">{str(ct.eyebrow)}</p>
         <h2>{str(ct.heading)}</h2>
