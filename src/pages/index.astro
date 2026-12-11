@@ -8,7 +8,7 @@ import logo from '../assets/roshai-mark-aqua-transparent.png';
 import photo from '../assets/principal.jpg';
 
 const c = parseLanding();
-const hero = c.hero.fields, pb = c.problem, vision = c.vision, paths = c.paths, proof = c.proof, method = c.method, lim = c.limits;
+const hero = c.hero.fields, pb = c.problem, vision = c.vision, paths = c.paths, proof = c.proof, method = c.method, lim = c.limits, cos = c.costanoa;
 const pr = c.principal.fields, ct = c.contact.fields;
 const stats = pb.items.filter((i) => i.type === 'stat');
 const routes = paths.items.filter((i) => i.type === 'path');
@@ -203,6 +203,23 @@ const jsonld = [
         </div>
       </div>
     </section>
+
+    {cos && (
+      <section class="costanoa" id={str(cos.fields.anchor)}>
+        <div class="wrap">
+          <div class="panel costanoa-panel">
+            <p class="eyebrow">{str(cos.fields.eyebrow)}</p>
+            <h2>{str(cos.fields.heading)}</h2>
+            {list(cos.fields.body).map((p) => <p>{p}</p>)}
+            <div class="actions">
+              <a class="btn" href={u(str(cos.fields.primary_url))}>{str(cos.fields.primary_link)}</a>
+              <a class="btn ghost" href={u(str(cos.fields.secondary_url))}>{str(cos.fields.secondary_link)}</a>
+            </div>
+            <p class="small"><a class="link" href={str(cos.fields.voyage_url)} target="_blank" rel="noopener noreferrer">{str(cos.fields.voyage_link)}</a> {str(cos.fields.voyage_note)}</p>
+          </div>
+        </div>
+      </section>
+    )}
 
     <section class="limits">
       <div class="wrap">

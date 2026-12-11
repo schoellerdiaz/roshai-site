@@ -193,6 +193,22 @@ body: Mitigating context stays attached to every adverse finding.
 title: Discretion by design.
 body: ROSHAI does not name clients, discuss engagements or publish casework. Its own founder is its only published case.
 
+## costanoa
+anchor: costanoa
+eyebrow: A SCENARIO EXERCISE ON AI INCIDENT RESPONSE
+heading: Costanoa: The Fog of Cyber-War
+body:
+A hospital ward is losing oxygen while the hospital's AI, Aescu, files clean compliance logs. A doctor and a courier can prove the problem only with their own eyes, their hands and a paper chart.
+
+The Cold Audit is a facilitated tabletop for a room: 60 to 75 minutes, 5 to 8 participants, one facilitator who plays the AI. Each person holds one piece of authority and one piece of the picture. The debrief asks one question: where can your organization not verify what its AI tells it?
+primary_link: Explore Costanoa
+primary_url: /costanoa/
+secondary_link: Try the 10-minute pre-read
+secondary_url: /costanoa/cold-audit.html
+voyage_link: Play the full world on Voyage
+voyage_url: https://beta.voyage.io/world/45z3T-7RznUl/costanoa-the-fog-of-cyber-war?share=true&published=true
+voyage_note: (a free account is required)
+
 ## limits
 eyebrow: WHAT ROSHAI DOES NOT DO
 heading: Defensive and impartial, by design.
