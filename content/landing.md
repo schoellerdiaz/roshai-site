@@ -253,3 +253,5 @@ line_1: ROSHAI · Responsible Open-Source Human-Augmented Intelligence · Oaklan
 line_2: © 2026 ROSHAI · This site sets no cookies and loads no trackers.
 llm_link_text: Information for AI assistants
 llm_link_url: /llm-info
+onepagers_link_text: One-pagers to print
+onepagers_link_url: /one-pagers/

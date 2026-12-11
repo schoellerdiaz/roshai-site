@@ -41,7 +41,7 @@ const ft = parseLanding().footer.fields;
       <div class="wrap">
         <p>{str(ft.line_1)}</p>
         <p>{str(ft.line_2)}</p>
-        <p><a href={u(str(ft.llm_link_url))}>{str(ft.llm_link_text)}</a></p>
+        <p><a href={u(str(ft.llm_link_url))}>{str(ft.llm_link_text)}</a>{ft.onepagers_link_text && <> · <a href={u(str(ft.onepagers_link_url))}>{str(ft.onepagers_link_text)}</a></>}</p>
       </div>
     </footer>
   </body>
