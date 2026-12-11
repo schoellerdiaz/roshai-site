@@ -1,0 +1,87 @@
+---
+// About ROSHAI: the depth moved off the landing page. Copy from content/landing.md
+// (vision, problem, limits, costanoa sections), relocated without rewriting.
+import Base from '../layouts/Base.astro';
+import Photo from '../components/Photo.astro';
+import { photos } from '../lib/photos';
+import { parseLanding, str, list, u } from '../lib/content';
+
+const c = parseLanding();
+const vision = c.vision, pb = c.problem, lim = c.limits, cos = c.costanoa, nav = c.nav.fields;
+const values = vision.items.filter((i) => i.type === 'value');
+const stats = pb.items.filter((i) => i.type === 'stat');
+const limits = lim.items.filter((i) => i.type === 'item');
+const booking = str(c.contact.fields.primary_url);
+---
+<Base title={`${str(nav.about_link)} · ROSHAI`} description={str(vision.fields.heading)} path="/about/">
+  <main id="main">
+    <section class="vision about-top" id={str(vision.fields.anchor)}>
+      <div class="wrap">
+        <p class="eyebrow accent">{str(vision.fields.eyebrow)}</p>
+        <h1>{str(vision.fields.heading)}</h1>
+        <p class="lede">{str(vision.fields.body)}</p>
+        <div class="commitments">
+          {values.map((v) => (
+            <div class="commitment">
+              <h2 class="h3">{str(v.fields.title)}</h2>
+              <p>{str(v.fields.body)}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="problem" id="problem">
+      <Photo class="band" src={photos.gap.src} alt={photos.gap.alt} widths={[800, 1200, 1600, 2400]} sizes="100vw" />
+      <div class="wrap">
+        <p class="eyebrow">{str(pb.fields.eyebrow)}</p>
+        <h2>{str(pb.fields.heading)}</h2>
+        <div class="stats">
+          {stats.map((s) => (
+            <figure class="panel stat">
+              <p class="figure">{str(s.fields.figure)}</p>
+              <p class="stat-text">{str(s.fields.text)}</p>
+              <figcaption><a href={str(s.fields.url)} target="_blank" rel="noopener noreferrer">{str(s.fields.source)}</a></figcaption>
+            </figure>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="limits" id="limits">
+      <div class="wrap">
+        <p class="eyebrow">{str(lim.fields.eyebrow)}</p>
+        <h2>{str(lim.fields.heading)}</h2>
+        <ul class="not-list">
+          {limits.map((l) => <li>{str(l.fields.text)}</li>)}
+        </ul>
+      </div>
+    </section>
+
+    {cos && (
+      <section class="costanoa" id={str(cos.fields.anchor)}>
+        <div class="wrap">
+          <div class="panel costanoa-panel">
+            <p class="eyebrow">{str(cos.fields.eyebrow)}</p>
+            <h2>{str(cos.fields.heading)}</h2>
+            {list(cos.fields.body).map((p) => <p>{p}</p>)}
+            <div class="actions">
+              <a class="btn" href={u(str(cos.fields.primary_url))}>{str(cos.fields.primary_link)}</a>
+              <a class="btn ghost" href={u(str(cos.fields.secondary_url))}>{str(cos.fields.secondary_link)}</a>
+            </div>
+            <p class="small"><a class="link" href={str(cos.fields.voyage_url)} target="_blank" rel="noopener noreferrer">{str(cos.fields.voyage_link)}</a> {str(cos.fields.voyage_note)}</p>
+          </div>
+        </div>
+      </section>
+    )}
+
+    <section class="contact">
+      <div class="wrap">
+        <div class="actions">
+          <a class="btn" href={booking} target="_blank" rel="noopener noreferrer">{str(c.contact.fields.primary_button)}</a>
+          <a class="link" href={u(str(nav.serves_url))}>{str(nav.serves_link)}</a>
+        </div>
+      </div>
+    </section>
+  </main>
+</Base>

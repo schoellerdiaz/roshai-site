@@ -24,26 +24,22 @@ const F = {
   craftsman: 'ROSHAI_express_craftsman-tablet-basket-workshop_B-fieldtint_2400x1600_520957277.jpg',
   typing: 'ROSHAI_express_hands-typing-training-center_B-fieldtint_2400x1340_512969154.jpg',
   volunteers: 'ROSHAI_express_volunteers-crisis-aid_B-fieldtint_2400x1600_1347206379.jpg',
+  vidigal: 'ROSHAI_express_vidigal-hillside-and-highrise-rio_B-fieldtint_2400x1600_417735260.jpg',
 };
 
 // [output name, source key, extract region in source pixels, output width, output height]
 const jobs = [
-  // One-pagers (print): header band, framed photos and the topographic wash.
+  // Landing paths (embedded in their boxes): two offer boxes, the leaders card.
+  ['offer-volunteers_1200x675.jpg','volunteers',{left:0,top:100,width:2400,height:1350},1200,675],
+  ['offer-vidigal_1200x675.jpg','vidigal',{left:0,top:250,width:2400,height:1350},1200,675],
+  ['card-records_1200x800.jpg','folders',{left:0,top:0,width:2400,height:1600},1200,800], // full frame: tighter crops of this soft image read as blur,
+  ['op-folders_1600x560.jpg','folders',{left:0,top:640,width:2400,height:840},1600,560],
+  // One-pagers (print): edge-to-edge header bands, and the topographic wash (full frame).
   ['op-volunteers_1600x560.jpg','volunteers',{left:0,top:120,width:2400,height:840},1600,560],
-  ['op-door_1200x900.jpg','door',{left:0,top:100,width:1600,height:1200},1200,900],
-  ['op-cables_1200x900.jpg','cables',{left:133,top:0,width:2133,height:1600},1200,900],
-  ['op-topo_1600x1200.jpg','topo',{left:0,top:600,width:2400,height:1800},1600,1200],
+  ['topo_1600x1600.jpg','topo',{left:0,top:0,width:2400,height:2400},1600,1600],
   ['hero-desktop_2400x1350.jpg', 'tower', { left: 0, top: 126, width: 2400, height: 1350 }, 2400, 1350],
   ['hero-mobile_800x1000.jpg', 'tower', { left: 559, top: 0, width: 1282, height: 1602 }, 800, 1000],
-  ['band-offerings_2400x600.jpg', 'typing', { left: 0, top: 700, width: 2400, height: 600 }, 2400, 600],
   ['band-gap_2400x600.jpg', 'hillside', { left: 0, top: 500, width: 2400, height: 600 }, 2400, 600],
-  ['band-field_2400x600.jpg', 'craftsman', { left: 0, top: 760, width: 2400, height: 600 }, 2400, 600],
-  ['card-leaders_1200x900.jpg', 'door', { left: 0, top: 100, width: 1600, height: 1200 }, 1200, 900],
-  ['card-organizations_1200x900.jpg', 'volunteers', { left: 133, top: 0, width: 2133, height: 1600 }, 1200, 900],
-  ['card-firms_1200x900.jpg', 'topo', { left: 0, top: 300, width: 2400, height: 1800 }, 1200, 900],
-  ['method-drawers_800x600.jpg', 'drawers', { left: 133, top: 0, width: 2133, height: 1600 }, 800, 600],
-  ['method-cables_800x600.jpg', 'cables', { left: 133, top: 0, width: 2133, height: 1600 }, 800, 600],
-  ['method-folders_800x600.jpg', 'folders', { left: 0, top: 700, width: 1200, height: 900 }, 800, 600],
 ];
 
 for (const [name, key, region, w, h] of jobs) {

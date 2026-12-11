@@ -2,6 +2,17 @@
 
 Format: each `## name` is one page section, in page order. Inside a section, `key: value` lines are single-line fields. A line that ends a key with a colon and nothing after it (`body:`) means the paragraphs that follow, up to the next key or section, belong to that field. `### name` opens a repeated item (a card). Internal URLs start with `/` and are made base-aware at build time.
 
+## nav
+serves_link: Who ROSHAI serves
+serves_url: /#serves
+case_link: Published case
+case_url: /stress-test
+about_link: About
+about_url: /about/
+costanoa_link: Costanoa
+costanoa_url: /costanoa/
+book_link: Book a call
+
 ## hero
 meta_left: ROSHAI
 meta_right: HUMAN-AUGMENTED INTELLIGENCE
@@ -64,6 +75,7 @@ title: Scrutiny stays proportionate.
 body: Review of a person is limited to what the decision requires, and begins only with consent or a documented protective purpose.
 
 ## paths
+anchor: serves
 eyebrow: WHO ROSHAI SERVES
 heading: Three readers of the record. One standard of evidence.
 
@@ -79,6 +91,8 @@ b_label: IF YOU FUND THE WORK
 b_title: Grantee and Partner Assessment
 b_body: What the record supports about a grantee or partner, graded by source strength, with non-findings stated and context kept with every adverse finding. Or fund an exposure review for a grantee, as protection. A Second Read checks one screening report's flags against their sources.
 limits: Organizational scope. No scores or funding verdicts.
+onepager_link: One-page summary for funders
+onepager_url: /one-pagers/foundations/
 
 ### path
 anchor: leaders
@@ -89,6 +103,8 @@ a_label: DEFENSIVE EXPOSURE REVIEW
 a_title: Leader Exposure Review
 a_body: Ranked findings, each with its fix: exposed credentials, broker listings, location tags, old links with new owners, and true claims a stranger cannot confirm. Non-findings stated within scope, a briefing call, and referrals for removal and monitoring.
 limits: Family, home, health and finances stay out by default. Not an emergency service.
+onepager_link: One-page summary
+onepager_url: /one-pagers/leaders/
 
 ### path
 anchor: firms
@@ -102,6 +118,8 @@ b_label: FOR TEAMS ALREADY USING AI
 b_title: Research workflow review
 b_body: Where automation runs, where analysts check, what gets logged, and where errors stop before a client sees them. Tested on material you choose.
 limits: Declined: litigation evidence, pretext contact, opposition research, and research on individuals without consent.
+onepager_link: One-page summary
+onepager_url: /one-pagers/firms/
 
 ## proof
 anchor: case

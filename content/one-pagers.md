@@ -1,6 +1,6 @@
 # One-pagers
 
-Source: the three ROSHAI one-pager PDFs of 30 November 2026 (Foundations, Leaders, Risk Firms), with the founder bio taken from `landing.md`, the case link set to roshai.co/stress-test, and "English and Spanish" capability lines removed per the collateral rule. Same format as `landing.md`. Each `### block` is a titled block; `items:` owns one paragraph per bullet.
+Source: the three ROSHAI one-pager PDFs of 30 November 2026. The firms failure modes: 01 and 02 are the two published errors (landing.md proof); 03 is the published name-matching control (Stress-Test master text, section C) (Foundations, Leaders, Risk Firms), with the founder bio taken from `landing.md`, the case link set to roshai.co/stress-test, and "English and Spanish" capability lines removed per the collateral rule. Same format as `landing.md`. Each `### block` is a titled block; `items:` owns one paragraph per bullet.
 
 ## foundations
 slug: foundations
@@ -65,7 +65,7 @@ offer: PRINCIPAL AND EXECUTIVE EXPOSURE REVIEWS
 service: DEFENSIVE EXPOSURE REVIEW
 heading: Someone will read your record before your next appointment. Read it first.
 intro: Before a grant, a board seat, or a public role, a leader's online record gets read by funders, journalists, and people who wish them harm. A data-removal subscription deals with address listings. It does not tell you what a careful researcher would conclude about your career, your affiliations, and your accounts. ROSHAI reviews one consenting person's record the way an outside researcher would, under limits that person sets, and returns a ranked list of what to fix.
-photo: door
+photo: folders
 stats: yes
 split: 3
 next: Next step: a 30-minute call to set the question and the limits. Nothing about you is collected until both are agreed.
@@ -123,9 +123,24 @@ offer: HUMAN-AUGMENTED OSINT ARCHITECTURE
 service: OVERFLOW RESEARCH FOR RISK AND INVESTIGATIONS FIRMS
 heading: Take the matter you would otherwise turn down.
 intro: A good matter arrives when the bench is full. ROSHAI takes defined pieces of open-source research under your contract, in your format, and returns work your reviewers can check line by line.
-photo: cables
 method: yes
+failures_label: THREE FAILURE MODES, EACH WITH ITS HUMAN GATE
 next: Next step: ask for the published case and a 20-minute call about a current or recent matter.
+
+### failure
+label: 01 · PARAPHRASE DRIFT
+machine: An automated summary turned analytic work supporting a U.S. combatant command into a job title the founder never held.
+gate: An independent cross-check flagged it. Now every sentence that makes a claim is quoted from its source.
+
+### failure
+label: 02 · MISSING EVIDENCE
+machine: The automated sweep logged three published articles as lost.
+gate: The founder held the publisher's written confirmation. Now primary records are requested before any gap is recorded.
+
+### failure
+label: 03 · FALSE ATTRIBUTION
+machine: Name matching is where false positives begin.
+gate: The protocol groups name variants and excludes false positives before attributing anything. Here, results counted only when both family names appeared together.
 
 ### list
 title: WHERE IT FITS
