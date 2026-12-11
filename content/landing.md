@@ -41,6 +41,28 @@ text: fee on a government report that shipped with fabricated citations and an i
 source: Australia, October 2025. The Register
 url: https://www.theregister.com/2025/10/06/deloitte_ai_report_australia/
 
+## vision
+anchor: vision
+eyebrow: VISION AND VALUES
+heading: Making AI work verifiable by humans.
+body: AI now assembles findings in minutes. Checking them still takes a human. ROSHAI works as the verification layer: it establishes whether a claim can be trusted when the source is adversarial, incomplete or AI-generated, and it builds practical expertise for using AI reliably in intelligence analysis, including source verification, bias checks and red-teaming. Over time, the same discipline is built to serve accountability work: understanding AI misuse by state and non-state actors, tracing illicit procurement networks, monitoring treaty compliance and triaging war-crime allegations.
+
+### value
+title: Machine output is a lead.
+body: Nothing becomes a finding until a human has checked it against a primary source.
+
+### value
+title: Findings are built to be used.
+body: They are written and routed so the people who need to act on them can, with provenance attached.
+
+### value
+title: Corrections stay on the record.
+body: When the automated layer gets something wrong, the correction is published with the result. The founder case shows two.
+
+### value
+title: Scrutiny stays proportionate.
+body: Review of a person is limited to what the decision requires, and begins only with consent or a documented protective purpose.
+
 ## paths
 eyebrow: WHO ROSHAI SERVES
 heading: Three readers of the record. One standard of evidence.
