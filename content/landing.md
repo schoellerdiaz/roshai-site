@@ -225,7 +225,7 @@ He lectures at the University of San Francisco on responsible AI deployment, the
 ## contact
 eyebrow: CONTACT
 heading: Start with a 30-minute call.
-body: The call sets the question, the limits and the deliverable. Nothing confidential is needed to begin. Fees are fixed, or hourly for firm capacity, and agreed before work starts. Standard turnaround is 24 hours after scoping.
+body: The call sets the question, the limits and the deliverable. Nothing confidential is needed to begin. Fees are fixed, or hourly for firm capacity, and agreed before work starts. Because the system carries the collection and every finding still passes a human check, a focused review can be delivered the same day, in as little as five hours. Larger assessments get a firm delivery date at scoping.
 primary_button: Book a 30-minute call
 primary_url: https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ0ZJsUWsy5Eqqi785eDNVxN_Em9uxUFQtQNq1A6TTmBPz9OjVnx5Xoh-F8zSXSA25ljrQ03wcSI
 email: contact@roshai.co
